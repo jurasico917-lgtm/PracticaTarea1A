@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web de Cristian Adriel Blum</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <h1 class="logo">Cristian A. Blum</h1>
+      <nav class="nav" id="nav">
+        <a href="#bio" class="nav-link">Biografía</a>
+        <a href="#hobbies" class="nav-link">Pasatiempos</a>
+        <a href="#galeria" class="nav-link">Galería</a>
+        <a href="#contact" class="nav-link">Contacto</a>
+        <a href="https://www.instagram.com/" target="_blank" class="nav-link external">Instagram</a>
+      </nav>
+      <button id="navToggle" class="nav-toggle">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="inicio" class="section intro">
+      <h2>Hola, soy Cristian Adriel Blum</h2>
+      <p class="descripcion">Bienvenido a mi página personal moderna.</p>
+    </section>
+
+
+    <section id="bio" class="section bio">
+      <h2>Biografía</h2>
+      <p>Mi nombre es Cristian Adriel Blum. Aquí puedes conocer más sobre mí, mis intereses y proyectos.</p>
+    </section>
+
+
+    <section id="hobbies" class="section hobbies">
+      <h2>Mis pasatiempos</h2>
+      <ul>
+        <li>Leer libros de ciencia ficción</li>
+        <li>Programar y aprender nuevas tecnologías</li>
+        <li>Senderismo y actividades al aire libre</li>
+      </ul>
+    </section>
+
+
+    <section class="section tabla">
+      <h2>Países y Capitales</h2>
+      <table>
+        <thead>
+          <tr><th>País</th><th>Capital</th><th>Continente</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Argentina</td><td>Buenos Aires</td><td>América</td></tr>
+          <tr><td>Japón</td><td>Tokio</td><td>Asia</td></tr>
+          <tr><td>España</td><td>Madrid</td><td>Europa</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <section id="contact" class="section contacto">
+      <h2>Contacto</h2>
+      <form id="contactForm">
+        <input type="text" id="name" name="name" placeholder="Nombre" required>
+        <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+        <input type="number" id="age" name="age" placeholder="Edad" min="0" max="120" required>
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+    </section>
+
+
+    <section class="section caja-slider">
+      <h2>Experimento con tamaño de texto</h2>
+      <div class="box">
+        <input type="range" id="myRange" min="12" max="40" value="16">
+        <p class="box-text" id="boxText">Texto central ajustable</p>
+      </div>
+    </section>
+
+    <section id="galeria" class="section galeria">
+      <h2>Galería</h2>
+      <div class="gallery">
+        <img src="imagenes/Galeria-Duque-Arango.jpg" alt="Pasatiempo 1" class="gallery-item" tabindex="0">
+        <img src="imagenes/espacios01.jpg" alt="Pasatiempo 2" class="gallery-item" tabindex="0">
+        <img src="imagenes/BLOG-FIG-006-180x180.jpg" alt="Pasatiempo 3" class="gallery-item" tabindex="0">
+      </div>
+    </section>
+
+
+    <aside class="sidebar">
+      <h3>Enlaces rápidos</h3>
+      <ul>
+        <li><a href="#bio">Biografía</a></li>
+        <li><a href="#hobbies">Pasatiempos</a></li>
+        <li><a href="#galeria">Galería</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 — Cristian Adriel Blum</p>
+  </footer>
+
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button id="closeModal" class="modal-close">×</button>
+      <img id="modalImg" src="" alt="Imagen ampliada">
+    </div>
+  </div>
+
+  <script>
+
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const age = document.getElementById('age').value;
+      formMessage.textContent = `Gracias ${name}. Hemos recibido tu mensaje (correo: ${email}, edad: ${age}).`;
+      contactForm.reset();
+    });
+
+
+    const range = document.getElementById('myRange');
+    const boxText = document.getElementById('boxText');
+    range.addEventListener('input', () => {
+      boxText.style.fontSize = range.value + 'px';
+    });
+
+
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const closeModal = document.getElementById('closeModal');
+
+    galleryItems.forEach(img => {
+      function open() {
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      img.addEventListener('click', open);
+      img.addEventListener('keypress', (ev) => { if (ev.key === 'Enter') open(); });
+    });
+
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+
+    const navToggle = document.getElementById('navToggle');
+    const nav = document.getElementById('nav');
+    navToggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
